@@ -1,0 +1,34 @@
+services:
+  # --- Diabetic Retinopathy Service ---
+  diabetic-retino-api:
+    build: ./diabetic_retino
+    container_name: dme-api-container
+    ports:
+      - "5002:5002"
+    restart: unless-stopped
+    volumes:
+      - ./diabetic_retino/src:/app/src
+      - ./diabetic_retino/outputs:/app/outputs
+
+  # --- Skin Cancer Service (NOW ENABLED) ---
+  skin-cancer-api:
+    build: ./skin_cancer_project
+    container_name: skin-api-container
+    ports:
+      - "5001:5001"  # Port 5001
+    restart: unless-stopped
+    volumes:
+      - ./skin_cancer_project/src:/app/src
+      - ./skin_cancer_project/outputs:/app/outputs
+
+
+  frontend:
+     build: ./frontend
+     container_name: frontend-container
+     ports:
+       - "80:80"
+     restart: unless-stopped
+     depends_on:
+       - diabetic-retino-api
+       - skin-cancer-api
+

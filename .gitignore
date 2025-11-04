@@ -1,0 +1,6 @@
+# Ignore model files
+*.pth
+
+# Ignore data files
+**/data/*
+!**/data/.gitkeep

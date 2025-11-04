@@ -1,0 +1,21 @@
+frontend/node_modules
+frontend/build
+**/__pycache__
+
+# Git and IDE files
+.git
+.vscode
+*.log
+
+.env
+
+diabetic_retino/data
+diabetic_retino/notebooks
+
+skin_cancer_project/data
+skin_cancer_project/notebooks
+
+pycache/
+*.pyc
+
+.venv/
